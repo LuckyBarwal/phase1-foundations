@@ -6,55 +6,24 @@
     <title>Elegant — Modern Design System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="styles.css" />
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-      @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap');
+      * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
       
-      * { font-family: 'Inter', 'Sora', system-ui, -apple-system, sans-serif; }
-      
-      :root {
-        --primary: #667eea;
-        --secondary: #764ba2;
-        --accent: #f093fb;
-        --dark-bg: #0f172a;
-        --dark-card: #1a202c;
-        --dark-border: rgba(255,255,255,0.1);
-      }
-      
-      body.dark-mode {
-        background-color: var(--dark-bg);
-        color: #e2e8f0;
-      }
-      
-      body.light-mode {
-        background-color: #ffffff;
-        color: #1a202c;
-      }
+      body.dark-mode { background-color: #0f172a; color: #e2e8f0; }
+      body.light-mode { background-color: #f8fafc; color: #1a202c; }
       
       .hero-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
       .glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); }
-      .glass-light { background: rgba(255,255,255,0.7); backdrop-filter: blur(20px); border: 1px solid rgba(0,0,0,0.1); }
-      
-      body.light-mode .glass { background: rgba(102,126,234,0.05); border: 1px solid rgba(102,126,234,0.2); }
-      
       .text-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
       .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
       
       @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-      @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); } 50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); } }
-      @keyframes slide-in { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
       @keyframes fade-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); } 100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); } }
       @keyframes bounce-in { 0% { transform: scale(0.8); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-      @keyframes shimmer { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
       
       .animate-float { animation: float 3s ease-in-out infinite; }
-      .animate-glow { animation: glow 2s ease-in-out infinite; }
-      .animate-slide-in { animation: slide-in 0.6s ease-out; }
       .animate-fade-up { animation: fade-up 0.8s ease-out; }
-      .animate-pulse-ring { animation: pulse-ring 2s infinite; }
-      .animate-bounce-in { animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
       
       .btn-primary { 
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -64,25 +33,9 @@
         font-weight: 600;
         border: none;
         cursor: pointer;
-        position: relative;
-        overflow: hidden;
         transition: all 0.3s ease;
       }
-      
-      .btn-primary::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: rgba(255,255,255,0.2);
-        transition: left 0.3s ease;
-      }
-      
-      .btn-primary:hover::before { left: 100%; }
       .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
-      .btn-primary:active { transform: scale(0.95); }
       
       .btn-secondary {
         background: rgba(255,255,255,0.1);
@@ -94,269 +47,444 @@
         cursor: pointer;
         transition: all 0.3s ease;
       }
-      
-      .btn-secondary:hover {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-color: #667eea;
-        color: white;
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-      }
-      
-      body.light-mode .btn-secondary {
-        background: rgba(102,126,234,0.05);
-        border-color: #667eea;
-        color: #0f172a;
-      }
+      .btn-secondary:hover { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
       
       .theme-toggle {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        border: none;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.25rem;
-        transition: all 0.3s ease;
-        background: rgba(255,255,255,0.1);
-        color: inherit;
+        width: 50px; height: 50px; border-radius: 50%;
+        border: none; cursor: pointer; display: flex;
+        align-items: center; justify-content: center;
+        font-size: 1.25rem; transition: all 0.3s ease;
+        background: rgba(255,255,255,0.1); color: inherit;
       }
-      
-      .theme-toggle:hover {
-        background: rgba(102,126,234,0.3);
-        transform: rotate(20deg);
-      }
-      
-      .feature-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        display: inline-block;
-      }
-      
-      .card-hover { transition: all 0.3s ease; }
-      .card-hover:hover { transform: translateY(-8px); }
-      
-      body.light-mode { background-color: #f8fafc; }
-      body.light-mode .glass { background: rgba(102,126,234,0.03); border-color: rgba(102,126,234,0.2); }
-      body.light-mode .bg-dark-card { background-color: #f1f5f9; }
-      
-      .shimmer-loader {
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-        background-size: 200% 100%;
-        animation: shimmer 2s infinite;
-      }
+      .theme-toggle:hover { background: rgba(102,126,234,0.3); }
       
       .nav-link {
-        position: relative;
-        padding: 0.5rem 0;
-        color: inherit;
-        text-decoration: none;
+        position: relative; padding: 0.5rem 0;
+        color: inherit; text-decoration: none;
         transition: color 0.3s ease;
       }
-      
       .nav-link::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 0;
-        height: 2px;
+        content: ''; position: absolute;
+        bottom: 0; left: 0; width: 0; height: 2px;
         background: linear-gradient(90deg, #667eea, #764ba2);
         transition: width 0.3s ease;
       }
-      
       .nav-link:hover::after { width: 100%; }
       
-      input[type="email"], textarea {
-        background: rgba(255,255,255,0.05) !important;
-        border: 2px solid rgba(102,126,234,0.3) !important;
-        transition: all 0.3s ease;
+      .dropdown-menu {
+        position: absolute; top: 100%; left: 0;
+        background: rgba(15,23,42,0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px; min-width: 200px;
+        padding: 0.5rem 0; margin-top: 0.5rem;
+        opacity: 0; visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease; z-index: 1000;
       }
       
-      input[type="email"]:focus, textarea:focus {
-        background: rgba(255,255,255,0.1) !important;
-        border-color: #667eea !important;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2) !important;
+      .dropdown:hover .dropdown-menu {
+        opacity: 1; visibility: visible;
+        transform: translateY(0);
       }
       
-      body.light-mode input[type="email"],
-      body.light-mode textarea {
-        background: rgba(102,126,234,0.05) !important;
-        border-color: rgba(102,126,234,0.3) !important;
-        color: #1a202c;
+      .dropdown-item {
+        display: block; padding: 0.75rem 1.5rem;
+        color: inherit; text-decoration: none;
+        transition: all 0.2s ease;
+      }
+      .dropdown-item:hover {
+        background: rgba(102,126,234,0.2);
+        padding-left: 2rem;
+      }
+      
+      .modal {
+        display: none; position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(10px);
+        z-index: 2000; align-items: center;
+        justify-content: center;
+      }
+      
+      .modal.active { display: flex; }
+      
+      .modal-content {
+        background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(26,32,44,0.95) 100%);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px; padding: 3rem;
+        max-width: 500px; width: 90%;
+        animation: bounce-in 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+      
+      .modal-close {
+        position: absolute; top: 1.5rem; right: 1.5rem;
+        background: none; border: none;
+        color: inherit; font-size: 1.5rem;
+        cursor: pointer;
       }
       
       .success-message {
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
+        position: fixed; bottom: 2rem; right: 2rem;
         background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: white;
-        padding: 1rem 1.5rem;
+        color: white; padding: 1rem 1.5rem;
         border-radius: 10px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        animation: slide-in 0.4s ease-out, fade-up 0.6s ease-out 3s forwards;
         z-index: 1000;
       }
       
-      .loader { border: 4px solid rgba(255,255,255,0.2); border-top: 4px solid #667eea; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
-      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      .pricing-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px; padding: 2rem;
+        position: relative; transition: all 0.3s ease;
+      }
+      
+      .pricing-card.featured {
+        border-color: #667eea;
+        transform: scale(1.05);
+        box-shadow: 0 20px 40px rgba(102,126,234,0.2);
+      }
+      
+      .faq-item { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 0; }
+      .faq-question { cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+      .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-top: 0; }
+      .faq-answer.active { max-height: 500px; padding-top: 1rem; }
+      
+      .section-title { font-size: 2.5rem; font-weight: 800; text-align: center; margin: 3rem 0 2rem; }
+      
+      @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
     </style>
   </head>
+
   <body class="dark-mode bg-black text-white overflow-x-hidden">
-    <!-- Sticky Navigation -->
-    <nav class="fixed top-0 w-full backdrop-blur-lg bg-black/50 dark-mode border-b border-white/10 z-50 smooth-transition shadow-lg">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full backdrop-blur-lg bg-black/50 border-b border-white/10 z-50 shadow-lg">
       <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <a href="#" class="text-2xl font-bold text-gradient hover:opacity-80 smooth-transition">Elegant</a>
+        <a href="#home" class="text-2xl font-bold text-gradient">Elegant</a>
+        
         <div class="hidden md:flex gap-8 items-center">
-          <a href="#features" class="nav-link">Features</a>
-          <a href="#showcase" class="nav-link">Showcase</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <div class="dropdown relative">
+            <a href="#" class="nav-link flex items-center gap-1">Product <i class="fas fa-chevron-down text-xs"></i></a>
+            <div class="dropdown-menu">
+              <a href="#features" class="dropdown-item"><i class="fas fa-star mr-2"></i>Features</a>
+              <a href="#pricing" class="dropdown-item"><i class="fas fa-tag mr-2"></i>Pricing</a>
+              <a href="#faq" class="dropdown-item"><i class="fas fa-question-circle mr-2"></i>FAQ</a>
+            </div>
+          </div>
+
+          <div class="dropdown relative">
+            <a href="#" class="nav-link flex items-center gap-1">Company <i class="fas fa-chevron-down text-xs"></i></a>
+            <div class="dropdown-menu">
+              <a href="#about" class="dropdown-item"><i class="fas fa-info-circle mr-2"></i>About</a>
+              <a href="#blog" class="dropdown-item"><i class="fas fa-newspaper mr-2"></i>Blog</a>
+              <a href="#careers" class="dropdown-item"><i class="fas fa-briefcase mr-2"></i>Careers</a>
+            </div>
+          </div>
+
+          <div class="dropdown relative">
+            <a href="#" class="nav-link flex items-center gap-1">Legal <i class="fas fa-chevron-down text-xs"></i></a>
+            <div class="dropdown-menu">
+              <a href="#privacy" class="dropdown-item"><i class="fas fa-lock mr-2"></i>Privacy</a>
+              <a href="#terms" class="dropdown-item"><i class="fas fa-scroll mr-2"></i>Terms</a>
+              <a href="#contact" class="dropdown-item"><i class="fas fa-envelope mr-2"></i>Contact</a>
+            </div>
+          </div>
         </div>
-        <button id="themeToggle" class="theme-toggle" title="Toggle dark/light mode">
-          <i class="fas fa-moon"></i>
-        </button>
+
+        <button id="themeToggle" class="theme-toggle"><i class="fas fa-moon"></i></button>
       </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+    <!-- Hero -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
       <div class="absolute inset-0 hero-gradient opacity-20"></div>
       <div class="absolute top-20 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
       <div class="absolute bottom-20 right-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
       
       <div class="relative max-w-4xl mx-auto px-6 text-center z-10">
-        <h1 class="text-6xl md:text-8xl font-bold mb-6 leading-tight animate-fade-up">
-          Build the <span class="text-gradient">Future</span>
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.1s;">
-          Experience the power of modern design with seamless animations and premium interactions
-        </p>
+        <h1 class="text-6xl md:text-8xl font-bold mb-6 leading-tight animate-fade-up">Elegant<br><span class="text-gradient">Building the future</span></h1>
+        <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.1s;">Experience the power of modern design with seamless animations and premium interactions</p>
         <div class="flex gap-4 justify-center flex-wrap animate-fade-up" style="animation-delay: 0.2s;">
-          <button onclick="handleCTA('get-started')" class="btn-primary">
-            Get Started
-          </button>
-          <button onclick="handleCTA('learn-more')" class="btn-secondary">
-            Learn More
-          </button>
+          <button onclick="scrollTo('features')" class="btn-primary">Get Started</button>
+          <button onclick="scrollTo('features')" class="btn-secondary">Learn More</button>
         </div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-20 px-6 relative">
+    <!-- Features -->
+    <section id="features" class="py-20 px-6">
       <div class="max-w-7xl mx-auto">
-        <h2 class="text-5xl md:text-6xl font-bold text-center mb-20 text-gradient">Premium Features</h2>
-        
+        <h2 class="section-title text-gradient">Premium Features</h2>
         <div class="grid md:grid-cols-3 gap-8">
-          <!-- Feature Card 1 -->
-          <div class="group glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up card-hover">
-            <div class="feature-icon">✨</div>
-            <h3 class="text-2xl font-bold mb-3 group-hover:text-blue-400 smooth-transition">Stunning Design</h3>
-            <p class="text-gray-400">Carefully crafted interfaces with attention to every detail, following modern design principles</p>
-            <button onclick="handleExplore('design')" class="mt-4 text-sm text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-2">Explore <i class="fas fa-arrow-right"></i></button>
+          <div class="glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up">
+            <div class="text-5xl mb-4">✨</div>
+            <h3 class="text-2xl font-bold mb-3">Stunning Design</h3>
+            <p class="text-gray-400 mb-4">Carefully crafted interfaces with attention to every detail</p>
+            <button onclick="openModal('feature', 'design')" class="text-sm text-blue-400 hover:text-blue-300 font-semibold">Learn More <i class="fas fa-arrow-right"></i></button>
           </div>
-
-          <!-- Feature Card 2 -->
-          <div class="group glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up card-hover" style="animation-delay: 0.1s;">
-            <div class="feature-icon">⚡</div>
-            <h3 class="text-2xl font-bold mb-3 group-hover:text-blue-400 smooth-transition">Lightning Fast</h3>
-            <p class="text-gray-400">Optimized performance with minimal load times and smooth 60fps animations throughout</p>
-            <button onclick="handleExplore('performance')" class="mt-4 text-sm text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-2">Explore <i class="fas fa-arrow-right"></i></button>
+          <div class="glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up" style="animation-delay: 0.1s;">
+            <div class="text-5xl mb-4">⚡</div>
+            <h3 class="text-2xl font-bold mb-3">Lightning Fast</h3>
+            <p class="text-gray-400 mb-4">Optimized performance with minimal load times</p>
+            <button onclick="openModal('feature', 'performance')" class="text-sm text-blue-400 hover:text-blue-300 font-semibold">Learn More <i class="fas fa-arrow-right"></i></button>
           </div>
-
-          <!-- Feature Card 3 -->
-          <div class="group glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up card-hover" style="animation-delay: 0.2s;">
-            <div class="feature-icon">🎨</div>
-            <h3 class="text-2xl font-bold mb-3 group-hover:text-blue-400 smooth-transition">Fully Customizable</h3>
-            <p class="text-gray-400">Tailor every aspect to match your brand with intuitive controls and endless possibilities</p>
-            <button onclick="handleExplore('customize')" class="mt-4 text-sm text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-2">Explore <i class="fas fa-arrow-right"></i></button>
+          <div class="glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up" style="animation-delay: 0.2s;">
+            <div class="text-5xl mb-4">🎨</div>
+            <h3 class="text-2xl font-bold mb-3">Fully Customizable</h3>
+            <p class="text-gray-400 mb-4">Tailor every aspect to match your brand</p>
+            <button onclick="openModal('feature', 'customize')" class="text-sm text-blue-400 hover:text-blue-300 font-semibold">Learn More <i class="fas fa-arrow-right"></i></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Showcase Section -->
-    <section id="showcase" class="py-20 px-6 relative">
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 px-6">
       <div class="max-w-7xl mx-auto">
-        <h2 class="text-5xl md:text-6xl font-bold text-center mb-20 text-gradient">Visual Showcase</h2>
-        
-        <div class="space-y-12">
-          <!-- Showcase Card 1 -->
-          <div class="grid md:grid-cols-2 gap-12 items-center animate-fade-up">
-            <div>
-              <h3 class="text-4xl font-bold mb-4">Seamless Experience</h3>
-              <p class="text-gray-400 text-lg mb-6">Every interaction is carefully designed to feel natural and intuitive, creating a delightful user experience that keeps visitors engaged.</p>
-              <button onclick="handleCTA('explore-seamless')" class="btn-primary">Explore More</button>
+        <h2 class="section-title text-gradient">Simple, Transparent Pricing</h2>
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+          <div class="pricing-card animate-fade-up">
+            <h3 class="text-2xl font-bold mb-4">Starter</h3>
+            <p class="text-4xl font-bold mb-2">$29<span class="text-lg text-gray-400">/mo</span></p>
+            <button onclick="openModal('purchase', 'starter')" class="w-full btn-primary mb-6">Choose Plan</button>
+            <ul class="space-y-3 text-sm">
+              <li><i class="fas fa-check text-green-400 mr-2"></i>5 Projects</li>
+              <li><i class="fas fa-check text-green-400 mr-2"></i>Basic Support</li>
+              <li><i class="fas fa-check text-green-400 mr-2"></i>1GB Storage</li>
+            </ul>
+          </div>
+          <div class="pricing-card featured animate-fade-up" style="animation-delay: 0.1s;">
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-1 rounded-full text-sm font-bold">POPULAR</div>
+            <h3 class="text-2xl font-bold mb-4">Professional</h3>
+            <p class="text-4xl font-bold mb-2">$79<span class="text-lg text-gray-400">/mo</span></p>
+            <button onclick="openModal('purchase', 'professional')" class="w-full btn-primary mb-6">Choose Plan</button>
+            <ul class="space-y-3 text-sm">
+              <li><i class="fas fa-check text-green-400 mr-2"></i>Unlimited Projects</li>
+              <li><i class="fas fa-check text-green-400 mr-2"></i>Priority Support</li>
+              <li><i class="fas fa-check text-green-400 mr-2"></i>100GB Storage</li>
+            </ul>
+          </div>
+          <div class="pricing-card animate-fade-up" style="animation-delay: 0.2s;">
+            <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+            <p class="text-4xl font-bold mb-2">Custom</p>
+            <button onclick="openModal('purchase', 'enterprise')" class="w-full btn-primary mb-6">Contact Sales</button>
+            <ul class="space-y-3 text-sm">
+              <li><i class="fas fa-check text-green-400 mr-2"></i>Everything in Pro</li>
+              <li><i class="fas fa-check text-green-400 mr-2"></i>Unlimited Storage</li>
+              <li><i class="fas fa-check text-green-400 mr-2"></i>Dedicated Support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-6">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="section-title text-gradient">Frequently Asked Questions</h2>
+        <div class="mt-12">
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>What is Elegant?</span>
+              <i class="fas fa-chevron-down"></i>
             </div>
-            <div class="glass rounded-2xl p-8 h-64 flex items-center justify-center relative overflow-hidden group">
-              <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 group-hover:scale-110 smooth-transition"></div>
-              <div class="text-6xl animate-float">🚀</div>
+            <div class="faq-answer">
+              <p class="text-gray-400">Elegant is a modern design system for developers and designers who want to create beautiful interfaces.</p>
             </div>
           </div>
-
-          <!-- Showcase Card 2 -->
-          <div class="grid md:grid-cols-2 gap-12 items-center animate-fade-up" style="animation-delay: 0.2s;">
-            <div class="glass rounded-2xl p-8 h-64 flex items-center justify-center relative overflow-hidden group md:order-2">
-              <div class="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20 group-hover:scale-110 smooth-transition"></div>
-              <div class="text-6xl animate-float" style="animation-delay: 1s;">💡</div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I use Elegant for commercial projects?</span>
+              <i class="fas fa-chevron-down"></i>
             </div>
-            <div class="md:order-1">
-              <h3 class="text-4xl font-bold mb-4">Innovation First</h3>
-              <p class="text-gray-400 text-lg mb-6">Stay ahead with cutting-edge features and technologies that push the boundaries of what's possible in modern web design.</p>
-              <button onclick="handleCTA('discover-innovation')" class="btn-primary">Discover</button>
+            <div class="faq-answer">
+              <p class="text-gray-400">Yes! All plans allow commercial use. Our licensing is flexible and designed to grow with your business.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>What kind of support do you offer?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p class="text-gray-400">Email support for all plans. Professional customers get priority support with faster response times.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Is there a free trial?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p class="text-gray-400">Yes! Start with our free Starter plan. Upgrade anytime when you're ready. No credit card required.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I cancel anytime?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p class="text-gray-400">Absolutely! Cancel anytime without penalties. Your data is always yours.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="py-20 px-6 relative">
+    <!-- About -->
+    <section id="about" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="section-title text-gradient">About Elegant</h2>
+        <div class="grid md:grid-cols-2 gap-12 items-center mt-12">
+          <div class="animate-fade-up">
+            <h3 class="text-3xl font-bold mb-4">Crafted with passion</h3>
+            <p class="text-gray-400 mb-4">Founded in 2024, Elegant started with a simple mission: make beautiful design accessible to everyone.</p>
+            <p class="text-gray-400 mb-4">Today, thousands of creators use Elegant to bring ideas to life. We're committed to innovation.</p>
+            <p class="text-gray-400">Our values: Simplicity, Quality, Accessibility, and Community.</p>
+          </div>
+          <div class="glass rounded-2xl p-8 h-96 flex items-center justify-center animate-fade-up" style="animation-delay: 0.2s;">
+            <div class="text-8xl animate-float">🚀</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="py-20 px-6">
       <div class="max-w-7xl mx-auto">
-        <div class="glass rounded-3xl p-12 md:p-16">
-          <div class="grid md:grid-cols-4 gap-8 text-center">
-            <div class="animate-fade-up">
-              <h4 class="text-5xl font-bold text-gradient mb-2">100%</h4>
-              <p class="text-gray-400">Responsive</p>
-            </div>
-            <div class="animate-fade-up" style="animation-delay: 0.1s;">
-              <h4 class="text-5xl font-bold text-gradient mb-2">60fps</h4>
-              <p class="text-gray-400">Animations</p>
-            </div>
-            <div class="animate-fade-up" style="animation-delay: 0.2s;">
-              <h4 class="text-5xl font-bold text-gradient mb-2">A+</h4>
-              <p class="text-gray-400">Performance</p>
-            </div>
-            <div class="animate-fade-up" style="animation-delay: 0.3s;">
-              <h4 class="text-5xl font-bold text-gradient mb-2">24/7</h4>
-              <p class="text-gray-400">Support</p>
-            </div>
+        <h2 class="section-title text-gradient">Latest from Blog</h2>
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+          <div class="glass rounded-2xl p-6 hover:scale-105 smooth-transition animate-fade-up cursor-pointer" onclick="openModal('blog', 'post1')">
+            <div class="bg-gradient-to-br from-blue-500 to-purple-600 h-48 rounded-xl mb-4"></div>
+            <h3 class="text-xl font-bold mb-2">Design Trends 2025</h3>
+            <p class="text-gray-400 mb-4">Exploring the most exciting design trends this year</p>
+          </div>
+          <div class="glass rounded-2xl p-6 hover:scale-105 smooth-transition animate-fade-up cursor-pointer" style="animation-delay: 0.1s;" onclick="openModal('blog', 'post2')">
+            <div class="bg-gradient-to-br from-purple-500 to-pink-600 h-48 rounded-xl mb-4"></div>
+            <h3 class="text-xl font-bold mb-2">Advanced CSS Techniques</h3>
+            <p class="text-gray-400 mb-4">Master modern CSS with our comprehensive guide</p>
+          </div>
+          <div class="glass rounded-2xl p-6 hover:scale-105 smooth-transition animate-fade-up cursor-pointer" style="animation-delay: 0.2s;" onclick="openModal('blog', 'post3')">
+            <div class="bg-gradient-to-br from-green-500 to-blue-600 h-48 rounded-xl mb-4"></div>
+            <h3 class="text-xl font-bold mb-2">Growth Strategies</h3>
+            <p class="text-gray-400 mb-4">Proven strategies to grow your product</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-6 relative">
+    <!-- Careers -->
+    <section id="careers" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="section-title text-gradient">Join Our Team</h2>
+        <p class="text-center text-gray-400 max-w-2xl mx-auto mb-12">We're building something amazing and we'd love to have you on board.</p>
+        <div class="grid md:grid-cols-2 gap-8 mt-12">
+          <div class="glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up">
+            <h3 class="text-2xl font-bold mb-2">Senior Product Designer</h3>
+            <p class="text-gray-400 mb-4">San Francisco, CA • Full-time</p>
+            <button onclick="openModal('apply', 'designer')" class="btn-primary">Apply Now</button>
+          </div>
+          <div class="glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up" style="animation-delay: 0.1s;">
+            <h3 class="text-2xl font-bold mb-2">Full Stack Engineer</h3>
+            <p class="text-gray-400 mb-4">Remote • Full-time</p>
+            <button onclick="openModal('apply', 'engineer')" class="btn-primary">Apply Now</button>
+          </div>
+          <div class="glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up" style="animation-delay: 0.2s;">
+            <h3 class="text-2xl font-bold mb-2">Marketing Manager</h3>
+            <p class="text-gray-400 mb-4">New York, NY • Full-time</p>
+            <button onclick="openModal('apply', 'marketing')" class="btn-primary">Apply Now</button>
+          </div>
+          <div class="glass rounded-2xl p-8 hover:scale-105 smooth-transition animate-fade-up" style="animation-delay: 0.3s;">
+            <h3 class="text-2xl font-bold mb-2">Community Manager</h3>
+            <p class="text-gray-400 mb-4">Remote • Full-time</p>
+            <button onclick="openModal('apply', 'community')" class="btn-primary">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy" class="py-20 px-6">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="section-title text-gradient">Privacy Policy</h2>
+        <div class="glass rounded-2xl p-8 space-y-6 animate-fade-up">
+          <div>
+            <h3 class="text-2xl font-bold mb-3">1. Information We Collect</h3>
+            <p class="text-gray-400">We collect information you provide directly and automatically (IP address, browser type, usage patterns).</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">2. How We Use Your Information</h3>
+            <p class="text-gray-400">We use your information to provide service, communicate with you, and comply with legal obligations.</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">3. Data Security</h3>
+            <p class="text-gray-400">We implement industry-standard security measures including SSL encryption and regular audits.</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">4. Your Rights</h3>
+            <p class="text-gray-400">You have the right to access, modify, or delete your personal data anytime.</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">5. Contact Us</h3>
+            <p class="text-gray-400">Have questions? <a href="#contact" class="text-blue-400 hover:text-blue-300">Contact us</a> anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms -->
+    <section id="terms" class="py-20 px-6">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="section-title text-gradient">Terms of Service</h2>
+        <div class="glass rounded-2xl p-8 space-y-6 animate-fade-up">
+          <div>
+            <h3 class="text-2xl font-bold mb-3">1. Agreement to Terms</h3>
+            <p class="text-gray-400">By using Elegant, you accept and agree to be bound by these terms.</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">2. Use License</h3>
+            <p class="text-gray-400">Permission is granted to use materials on Elegant for personal, non-commercial viewing only.</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">3. Disclaimer</h3>
+            <p class="text-gray-400">Materials are provided 'as is'. We make no warranties and disclaim all other warranties.</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">4. Limitations</h3>
+            <p class="text-gray-400">We are not liable for any damages arising out of use or inability to use materials.</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">5. Modifications</h3>
+            <p class="text-gray-400">We may revise these terms anytime without notice. By using this site, you agree to the current version.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 px-6">
       <div class="max-w-2xl mx-auto">
-        <h2 class="text-5xl md:text-6xl font-bold text-center mb-4 text-gradient">Ready to Start?</h2>
-        <p class="text-center text-gray-400 mb-12 text-lg">Join thousands of creators building amazing experiences</p>
-        
+        <h2 class="section-title text-gradient">Get In Touch</h2>
         <form class="space-y-6 animate-fade-up" onsubmit="handleFormSubmit(event)">
-          <div class="group">
-            <label class="block text-sm font-semibold mb-2 group-hover:text-blue-400 smooth-transition">Email Address</label>
-            <input type="email" placeholder="you@example.com" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 smooth-transition" required />
+          <div>
+            <label class="block text-sm font-semibold mb-2">Name</label>
+            <input type="text" placeholder="Your name" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500" required />
           </div>
-          <div class="group">
-            <label class="block text-sm font-semibold mb-2 group-hover:text-blue-400 smooth-transition">Message</label>
-            <textarea rows="4" placeholder="Tell us what you're building..." class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 smooth-transition resize-none"></textarea>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Email</label>
+            <input type="email" placeholder="you@example.com" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500" required />
           </div>
-          <button type="submit" class="w-full btn-primary">
-            Send Message
-          </button>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Subject</label>
+            <input type="text" placeholder="How can we help?" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500" required />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Message</label>
+            <textarea rows="5" placeholder="Tell us more..." class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full btn-primary">Send Message</button>
         </form>
       </div>
     </section>
@@ -366,47 +494,89 @@
       <div class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-4 gap-8 mb-8">
           <div>
-            <h4 class="font-bold text-lg mb-4">Elegant</h4>
-            <p class="text-gray-400 text-sm">Building the future of web design</p>
+            <h4 class="font-bold text-lg mb-4 text-gradient">Elegant</h4>
+            <p class="text-gray-400 text-sm">Building the future of web design.</p>
           </div>
           <div>
             <h4 class="font-semibold mb-4">Product</h4>
             <ul class="space-y-2 text-sm text-gray-400">
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">Features</a></li>
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">Pricing</a></li>
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">FAQ</a></li>
+              <li><a href="#features" class="hover:text-blue-400">Features</a></li>
+              <li><a href="#pricing" class="hover:text-blue-400">Pricing</a></li>
+              <li><a href="#faq" class="hover:text-blue-400">FAQ</a></li>
             </ul>
           </div>
           <div>
             <h4 class="font-semibold mb-4">Company</h4>
             <ul class="space-y-2 text-sm text-gray-400">
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">About</a></li>
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">Blog</a></li>
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">Careers</a></li>
+              <li><a href="#about" class="hover:text-blue-400">About</a></li>
+              <li><a href="#blog" class="hover:text-blue-400">Blog</a></li>
+              <li><a href="#careers" class="hover:text-blue-400">Careers</a></li>
             </ul>
           </div>
           <div>
             <h4 class="font-semibold mb-4">Legal</h4>
             <ul class="space-y-2 text-sm text-gray-400">
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">Privacy</a></li>
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">Terms</a></li>
-              <li><a href="#" class="hover:text-blue-400 smooth-transition">Contact</a></li>
+              <li><a href="#privacy" class="hover:text-blue-400">Privacy</a></li>
+              <li><a href="#terms" class="hover:text-blue-400">Terms</a></li>
+              <li><a href="#contact" class="hover:text-blue-400">Contact</a></li>
             </ul>
           </div>
         </div>
         <div class="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
-          <p>© 2026 Elegant. All rights reserved. • Built with passion and Tailwind CSS</p>
+          <p>© 2026 Elegant. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
+    <!-- Modals -->
+    <div id="featureModal" class="modal">
+      <div class="modal-content relative">
+        <button class="modal-close" onclick="closeModal('featureModal')"><i class="fas fa-times"></i></button>
+        <h3 id="modalTitle" class="text-2xl font-bold mb-4"></h3>
+        <p id="modalContent" class="text-gray-400 mb-6"></p>
+        <button onclick="closeModal('featureModal')" class="btn-primary">Close</button>
+      </div>
+    </div>
+
+    <div id="purchaseModal" class="modal">
+      <div class="modal-content relative">
+        <button class="modal-close" onclick="closeModal('purchaseModal')"><i class="fas fa-times"></i></button>
+        <h3 class="text-2xl font-bold mb-4">Complete Purchase</h3>
+        <p class="text-gray-400 mb-4" id="planMessage"></p>
+        <form onsubmit="completePurchase(event)" class="space-y-4">
+          <input type="email" placeholder="Email" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:border-blue-500" required />
+          <input type="text" placeholder="Card Holder Name" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:border-blue-500" required />
+          <button type="submit" class="w-full btn-primary">Purchase</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="blogModal" class="modal">
+      <div class="modal-content relative max-w-2xl">
+        <button class="modal-close" onclick="closeModal('blogModal')"><i class="fas fa-times"></i></button>
+        <h3 id="blogTitle" class="text-2xl font-bold mb-4"></h3>
+        <p id="blogContent" class="text-gray-400 leading-relaxed"></p>
+        <button onclick="closeModal('blogModal')" class="mt-6 btn-primary">Close</button>
+      </div>
+    </div>
+
+    <div id="applyModal" class="modal">
+      <div class="modal-content relative">
+        <button class="modal-close" onclick="closeModal('applyModal')"><i class="fas fa-times"></i></button>
+        <h3 class="text-2xl font-bold mb-4">Apply for Position</h3>
+        <form onsubmit="submitApplication(event)" class="space-y-4">
+          <input type="text" placeholder="Full Name" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:border-blue-500" required />
+          <input type="email" placeholder="Email" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:border-blue-500" required />
+          <textarea rows="4" placeholder="Tell us about yourself..." class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:border-blue-500 resize-none"></textarea>
+          <button type="submit" class="w-full btn-primary">Submit</button>
+        </form>
+      </div>
+    </div>
+
     <script>
-      // Dark Mode Toggle
       const themeToggle = document.getElementById('themeToggle');
-      const htmlElement = document.documentElement;
       const bodyElement = document.body;
 
-      // Initialize theme from localStorage
       const savedTheme = localStorage.getItem('theme') || 'dark';
       applyTheme(savedTheme);
 
@@ -426,123 +596,100 @@
 
       themeToggle.addEventListener('click', () => {
         const currentTheme = bodyElement.classList.contains('dark-mode') ? 'dark' : 'light';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        applyTheme(newTheme);
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
       });
 
-      // Button Event Handlers
-      function handleCTA(action) {
-        console.log('CTA clicked:', action);
-        if (action === 'get-started') {
-          showNotification('🎉 Welcome! You\'re about to start your journey.');
-          setTimeout(() => {
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-          }, 500);
-        } else if (action === 'learn-more') {
-          showNotification('📚 More information loading...');
-          setTimeout(() => {
-            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
-          }, 500);
+      function scrollTo(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function openModal(type, id) {
+        if (type === 'feature') {
+          const titles = { design: 'Stunning Design', performance: 'Lightning Fast', customize: 'Fully Customizable' };
+          const contents = {
+            design: 'Our design system is built on years of experience. Every pixel is carefully crafted.',
+            performance: 'Performance optimized. 60fps animations and minimal load times.',
+            customize: 'Every aspect can be customized to match your brand needs.'
+          };
+          document.getElementById('modalTitle').textContent = titles[id];
+          document.getElementById('modalContent').textContent = contents[id];
+          document.getElementById('featureModal').classList.add('active');
+        } else if (type === 'purchase') {
+          const plans = { starter: 'Starter at $29/mo', professional: 'Professional at $79/mo', enterprise: 'Enterprise Plan' };
+          document.getElementById('planMessage').textContent = 'You\'re selecting ' + plans[id];
+          document.getElementById('purchaseModal').classList.add('active');
+        } else if (type === 'blog') {
+          const titles = { post1: 'Design Trends 2025', post2: 'Advanced CSS Techniques', post3: 'Growth Strategies' };
+          const contents = {
+            post1: 'Dark mode, micro-interactions, and personalization are defining 2025 design trends...',
+            post2: 'Master CSS Grid, Flexbox, animations, and transitions with practical examples...',
+            post3: 'Learn proven growth techniques for user acquisition and retention...'
+          };
+          document.getElementById('blogTitle').textContent = titles[id];
+          document.getElementById('blogContent').textContent = contents[id];
+          document.getElementById('blogModal').classList.add('active');
+        } else if (type === 'apply') {
+          document.getElementById('applyModal').classList.add('active');
         }
       }
 
-      function handleExplore(feature) {
-        console.log('Exploring:', feature);
-        const messages = {
-          'design': '🎨 Discovering stunning design principles...',
-          'performance': '⚡ Optimizing for blazing speed...',
-          'customize': '🎛️ Unlocking customization options...'
-        };
-        showNotification(messages[feature] || 'Exploring feature...');
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+      }
+
+      function completePurchase(e) {
+        e.preventDefault();
+        showNotification('✅ Thank you! Check your email for confirmation.');
+        closeModal('purchaseModal');
+      }
+
+      function submitApplication(e) {
+        e.preventDefault();
+        showNotification('✅ Application submitted!');
+        closeModal('applyModal');
       }
 
       function handleFormSubmit(e) {
         e.preventDefault();
-        const form = e.target;
-        const email = form.querySelector('input[type="email"]').value;
-        const message = form.querySelector('textarea').value;
-
-        // Show loading state
-        const btn = form.querySelector('button[type="submit"]');
-        const originalText = btn.textContent;
+        const btn = e.target.querySelector('button');
+        const text = btn.textContent;
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner animate-spin"></i> Sending...';
-
-        // Simulate API call
+        btn.textContent = '⏳ Sending...';
         setTimeout(() => {
-          showNotification(`✅ Message sent from ${email}!`);
-          form.reset();
+          showNotification('✅ Message sent!');
+          e.target.reset();
+          btn.textContent = text;
           btn.disabled = false;
-          btn.innerHTML = originalText;
         }, 1500);
       }
 
-      function showNotification(message) {
-        const notification = document.createElement('div');
-        notification.className = 'success-message';
-        notification.textContent = message;
-        document.body.appendChild(notification);
-
-        setTimeout(() => {
-          notification.remove();
-        }, 4000);
+      function showNotification(msg) {
+        const div = document.createElement('div');
+        div.className = 'success-message';
+        div.textContent = msg;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 4000);
       }
 
-      // Smooth scroll for navigation links
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          if (this.getAttribute('href') !== '#') {
+      function toggleFAQ(el) {
+        const answer = el.nextElementSibling;
+        answer.classList.toggle('active');
+        el.querySelector('i').style.transform = answer.classList.contains('active') ? 'rotate(180deg)' : '';
+      }
+
+      document.querySelectorAll('.modal').forEach(m => {
+        m.addEventListener('click', e => e.target === m && closeModal(m.id));
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const href = a.getAttribute('href');
+          if (href !== '#') {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
           }
-        });
-      });
-
-      // Intersection Observer for animations
-      const observerOptions = { threshold: 0.1 };
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-          }
-        });
-      }, observerOptions);
-
-      document.querySelectorAll('[class*="animate-"]').forEach(el => {
-        observer.observe(el);
-      });
-
-      // Parallax effect on scroll
-      window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        const parallaxElements = document.querySelectorAll('[class*="hero-gradient"]');
-        parallaxElements.forEach(el => {
-          el.style.transform = `translateY(${scrollY * 0.5}px)`;
-        });
-      });
-
-      // Add ripple effect to buttons
-      document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
-        button.addEventListener('click', function(e) {
-          const ripple = document.createElement('span');
-          const rect = this.getBoundingClientRect();
-          const size = Math.max(rect.width, rect.height);
-          const x = e.clientX - rect.left - size / 2;
-          const y = e.clientY - rect.top - size / 2;
-
-          ripple.style.width = ripple.style.height = size + 'px';
-          ripple.style.left = x + 'px';
-          ripple.style.top = y + 'px';
-          ripple.classList.add('ripple');
-          
-          this.appendChild(ripple);
-          setTimeout(() => ripple.remove(), 600);
         });
       });
     </script>
   </body>
-</html>   
- 
+</html>
