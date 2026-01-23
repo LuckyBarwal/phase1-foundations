@@ -1,68 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phase 1: The Foundations</title>
-</head>
-<body>
-    <p>Welcome to My Website</p>
-    <p>This is a simple HTML page.</p>
-    <h2>About Me</h2>
-    <p> <strong>My name is Anuj and I am learning web development.</strong>
-    </p>
-    <a href="https://www.chaicode.com">Visit ChaiCode</a>
-    <h1><i>Lorem ipsum dolor, sit amet consectetur est iste adipisci!</i> </h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Elegant Landing — Phase1 Foundations</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#">Elegant</a>
+        <nav class="nav">
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <a href="#contact" class="cta">Contact</a>
+        </nav>
+      </div>
+    </header>
 
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <h1 class="hero-title">Build beautiful experiences on the web</h1>
+          <h2 class="hero-sub">Lorem ipsum dolor sit amet consectetur aliquam commodi enim?</h2>
+          <p class="lead">A clean, responsive foundation for learning and building — lightweight, accessible, and easy to extend.</p>
+          <div class="hero-actions">
+            <a href="#features" class="btn">Explore features</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
+          </div>
+        </div>
+      </section>
 
-    <img src="/download.png"  width="200px" alt="">
+      <section id="features" class="features container">
+        <article class="feature">
+          <h3>Responsive layout</h3>
+          <p>Design that adapts to any screen using simple, readable CSS.</p>
+        </article>
+        <article class="feature">
+          <h3>Accessible</h3>
+          <p>Semantic markup and keyboard-friendly controls from the start.</p>
+        </article>
+        <article class="feature">
+          <h3>Easy to customize</h3>
+          <p>Variables and a small stylesheet make theming straightforward.</p>
+        </article>
+      </section>
 
-    <div>
-        <h1> Block Level elements </h1>
-        <ul>
-            <li>heading h1 to h6 </li>
-            
-        </ul>
+      <section id="about" class="about container">
+        <h2>About this demo</h2>
+        <p>This project shows a minimal, practical starting point for building static websites for experiments, portfolio pages, or learning projects.</p>
+      </section>
 
-    </div>
-    <div>
-        <h1> Block Level elements </h1>
-        <ul>
-            <li>heading h1 to h6 </li>
-            <li>ol, li</li>
-            <li>li</li>
-            <li>p </li>
-            
-        </ul>
+      <section id="contact" class="contact container">
+        <h2>Contact</h2>
+        <p>Want help building something? Send a message.</p>
+        <form class="contact-form">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="4" placeholder="How can we help?" required></textarea>
+          </label>
+          <div>
+            <button class="btn" type="submit">Send message</button>
+          </div>
+        </form>
+      </section>
+    </main>
 
-    </div>
-    
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <small>© 2026 Elegant • Built for learning</small>
+        <nav class="foot-nav">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </nav>
+      </div>
+    </footer>
 
-    <div>
-        <h1> Inline elements </h1>
-        <ul>
-            <li>span </li>
-            <li> a </li>
-            <li>img </li>
-            <li>strong </li>
-            <li>em </li>
-            
-        </ul>
-    <h2>Lorem ipsum dolor sit amet consectetur aliquam commodi enim?</h2>
+    <script>
+      // Smooth form handling
+      const form = document.querySelector('.contact-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('button');
+          const originalText = btn.textContent;
+          btn.textContent = '✓ Message sent!';
+          btn.style.background = '#10b981';
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+            form.reset();
+          }, 2000);
+        });
+      }
 
-<ol>
-    <li>Chocolate shake </li>
-    <li>Oreo shake </li>
-    <li>Cold Coffee </li>
-</ol>
+      // Reveal elements on scroll
+      const observerOptions = { threshold: 0.1 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+          }
+        });
+      }, observerOptions);
 
-    <form> 
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name"><br><br>
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email"><br><br>
-        <input type="submit" value="Submit">
-    </form>    
-</body>
+      document.querySelectorAll('section').forEach(el => {
+        el.style.opacity = '0.95';
+        observer.observe(el);
+      });
+    </script>
+  </body>
 </html>   
  
